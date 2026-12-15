@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পূজায়ো | Purohit Fee Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Noto+Sans+Bengali:wght@400;600;700&family=Tiro+Devanagari:ital@0;1&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--font-body:'Noto Sans Bengali',sans-serif;--font-heading:'Tiro Bangla',serif;--bg:#1a1008;--sf:#2a1f10;--sf2:#3a2c18;--bd:#5a4020;--gd:#e8b84b;--gd2:#f5d07a;--tx:#f0e6d0;--mu:#a08060;--r:12px;--sh:0 4px 20px rgba(0,0,0,.5)}
+[data-theme=light]{--bg:#fdf6e8;--sf:#fff8ec;--sf2:#fef0d0;--bd:#d4a84b;--gd:#b8760a;--gd2:#8a5500;--tx:#3a2000;--mu:#8a6030;--sh:0 4px 20px rgba(180,100,0,.15)}
+[data-theme=oled]{--bg:#000;--sf:#0a0700;--sf2:#120e05;--bd:#3a2800;--gd:#e8b84b;--gd2:#f5d07a;--tx:#f0e6d0;--mu:#806040;--sh:0 4px 24px rgba(0,0,0,.9)}
+[data-theme=hc]{--bg:#000;--sf:#000;--sf2:#111;--bd:#ff0;--gd:#ff0;--gd2:#fff;--tx:#fff;--mu:#ff0;--sh:0 0 0 2px #ff0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:var(--font-body);min-height:100vh;display:flex;flex-direction:column;align-items:center;transition:background .3s,color .3s}
+header{width:100%;max-width:480px;padding:18px 16px 10px;text-align:center}
+.app-heading{text-align:center;padding:4px 0 2px}
+.app-name{font-family:var(--font-heading);font-size:2.6rem;font-weight:900;color:var(--gd);display:block;line-height:1.1;letter-spacing:2px;text-transform:none;text-shadow:0 2px 12px rgba(232,184,75,.35),0 0 32px rgba(232,184,75,.15)}
+.app-sub{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:400;color:var(--mu);margin-top:5px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+.top-bar{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.lang-bar{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.t-btn,.l-btn{border:1.5px solid var(--bd);background:var(--sf);color:var(--mu);padding:4px 10px;border-radius:20px;cursor:pointer;font-size:.7rem;font-family:inherit;transition:all .2s}
+.t-btn.active,.l-btn.active,.t-btn:hover,.l-btn:hover{border-color:var(--gd);color:var(--gd);background:var(--sf2)}
+main{width:100%;max-width:480px;padding:0 16px;flex:1}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.ct{font-family:var(--font-heading);font-size:1rem;color:var(--gd);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.ct::before{content:'';width:3px;height:1em;background:var(--gd);border-radius:2px;display:inline-block}
+label{display:block;font-size:.78rem;color:var(--mu);margin-bottom:3px;margin-top:9px}
+label:first-of-type{margin-top:0}
+select,input[type=number]{width:100%;background:var(--sf2);border:1px solid var(--bd);color:var(--tx);padding:9px 11px;border-radius:8px;font-size:.88rem;font-family:inherit;outline:none;transition:border .2s}
+select{appearance:auto;-webkit-appearance:auto;cursor:pointer}
+input[type=number]{-webkit-appearance:none}
+select:focus,input:focus{border-color:var(--gd)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:4px}
+.chk-item{display:flex;align-items:center;gap:6px;background:var(--sf2);border:1px solid var(--bd);padding:7px 9px;border-radius:8px;cursor:pointer;font-size:.8rem;transition:border .2s;user-select:none}
+.chk-item input{accent-color:var(--gd);width:14px;height:14px;flex-shrink:0}
+.chk-item.on{border-color:var(--gd);color:var(--gd)}
+.btn{width:100%;background:var(--gd);color:#1a0e00;border:none;padding:12px;border-radius:10px;font-size:.95rem;font-family:var(--font-heading);font-weight:700;cursor:pointer;margin-top:5px;transition:opacity .2s,transform .1s}
+.btn:active{transform:scale(.98);opacity:.9}
+.btn2{background:var(--sf2);color:var(--gd);border:1px solid var(--gd);font-size:.82rem;padding:8px;margin-top:8px}
+.rg{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:baseline}
+.rl{font-size:.8rem;color:var(--mu)}.rv{font-size:.86rem;color:var(--tx);text-align:right}
+.dv{grid-column:1/-1;height:1px;background:var(--bd);margin:5px 0}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--sf2);border:1px solid var(--gd);border-radius:8px;padding:10px 13px;margin-top:6px}
+.tl{font-family:var(--font-heading);font-size:.95rem;color:var(--gd)}
+.ta{font-family:var(--font-heading);font-size:1.25rem;color:var(--gd2);font-weight:700}
+.note{font-size:.72rem;color:var(--mu);text-align:center;margin-top:7px;line-height:1.5}
+.info{background:var(--sf2);border-left:3px solid var(--gd);padding:9px 11px;border-radius:0 8px 8px 0;font-size:.76rem;color:var(--mu);line-height:1.6;margin-bottom:12px}
+.surge-tag{display:inline-block;background:var(--gd);color:#1a0e00;font-size:.68rem;padding:2px 7px;border-radius:10px;margin-top:5px;font-weight:700}
+.hist-item{background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:.8rem}
+.hist-item strong{color:var(--gd);display:block;margin-bottom:2px}
+.hist-del{float:right;background:none;border:none;color:var(--mu);cursor:pointer;font-size:.85rem}
+.checklist{display:flex;flex-direction:column;gap:5px}
+.cli{display:flex;align-items:center;gap:8px;font-size:.82rem;padding:6px 0;border-bottom:1px solid var(--bd)}
+.cli:last-child{border-bottom:none}
+.cli input{accent-color:var(--gd);width:15px;height:15px;flex-shrink:0;cursor:pointer}
+.cli.done{color:var(--mu);text-decoration:line-through}
+.bhog-result{background:var(--sf2);border:1px solid var(--gd);border-radius:8px;padding:10px 13px;margin-top:8px;font-size:.84rem}
+.hidden{display:none}
+
+.city-toggle{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:4px}
+.city-btn{border:1.5px solid var(--bd);background:var(--sf2);color:var(--mu);padding:6px 4px;border-radius:8px;cursor:pointer;font-size:.72rem;transition:all .2s;text-align:center;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.city-btn .flag{display:block;font-size:.85rem;margin-bottom:1px}
+.city-btn.active{border-color:var(--gd);color:var(--gd);background:var(--sf);font-weight:700}
+.city-btn:hover{border-color:var(--gd);color:var(--gd)}
+
+/* Language-specific city toggle font — CSS class approach, survives all DOM updates */
+body.lang-bn .city-btn,body.lang-bn .city-btn .city-name{font-family:'Noto Sans Bengali',sans-serif!important}
+body.lang-en .city-btn,body.lang-en .city-btn .city-name{font-family:'Poppins',sans-serif!important}
+body.lang-hi .city-btn,body.lang-hi .city-btn .city-name{font-family:'Noto Sans Devanagari',sans-serif!important}
+.trial-bar{border-radius:var(--r);padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
+.trial-bar.active{background:#1a3a1a;border:1px solid #4caf50;color:#81c784}
+.trial-bar.expired{background:#3a0000;border:1px solid #f44336;color:#ef9a9a}
+.trial-bar.paid{background:#1a2a3a;border:1px solid var(--gd);color:var(--gd)}
+.trial-days{font-weight:700;font-size:.9rem}
+.renewal-banner{display:none;background:linear-gradient(135deg,#3a1a00,#7b3f00);border:1px solid var(--gd);border-radius:var(--r);padding:10px 14px;margin-bottom:12px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.renewal-banner.show{display:flex}
+.rb-msg{font-size:.78rem;color:#f5d07a;flex:1}
+.rb-btn{background:var(--gd);color:#1a0e00;border:none;padding:6px 14px;border-radius:20px;font-size:.75rem;font-family:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.multi-btn{display:block;background:none;border:1px solid var(--bd);color:var(--mu);padding:7px 14px;border-radius:8px;font-size:.75rem;font-family:inherit;cursor:pointer;margin-bottom:12px;width:100%;text-align:center}
+.multi-btn:hover{border-color:var(--gd);color:var(--gd)}
+.pay-wall{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.pay-wall.show{display:flex}
+.pw-icon{font-size:3rem;margin-bottom:10px}
+.pw-title{font-family:var(--font-heading);font-size:1.3rem;color:var(--gd);margin-bottom:6px}
+.pw-sub{font-size:.8rem;color:var(--mu);margin-bottom:16px;line-height:1.6}
+.pw-box{background:var(--sf);border:1px solid var(--gd);border-radius:var(--r);padding:20px;width:100%;max-width:380px}
+.pw-amount{font-size:2rem;font-weight:900;color:var(--gd2);margin:8px 0}
+.upi-id{background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:10px;text-align:center;margin:10px 0}
+.upi-id small{font-size:.7rem;color:var(--mu)}
+.upi-id strong{display:block;color:var(--gd);font-size:1rem;margin-top:2px;letter-spacing:1px}
+.upi-btn{display:block;background:var(--gd);color:#1a0e00;border:none;padding:12px;border-radius:10px;font-family:var(--font-heading);font-weight:700;font-size:.95rem;cursor:pointer;width:100%;margin:10px 0;text-decoration:none;text-align:center}
+.txn-input{width:100%;background:var(--sf2);border:1px solid var(--bd);color:var(--tx);padding:10px;border-radius:8px;font-size:.88rem;font-family:inherit;outline:none;margin-top:8px}
+.txn-input:focus{border-color:var(--gd)}
+.act-btn{width:100%;background:#4caf50;color:#fff;border:none;padding:12px;border-radius:9px;font-family:var(--font-heading);font-weight:700;font-size:.95rem;cursor:pointer;margin-top:8px}
+.mid-note{font-size:.68rem;color:var(--mu);margin-top:10px}
+.pay-msg{font-size:.75rem;margin-top:8px;min-height:18px;text-align:center}
+.cf-input,.cf-textarea{width:100%;background:var(--sf2);border:1px solid var(--bd);color:var(--tx);padding:9px 11px;border-radius:8px;font-size:.86rem;font-family:inherit;outline:none;margin-top:6px;transition:border .2s}
+.cf-input:focus,.cf-textarea:focus{border-color:var(--gd)}
+.cf-textarea{min-height:80px;resize:vertical}
+.modal-bg{display:none;position:fixed;inset:0;z-index:210;background:rgba(0,0,0,.88);padding:18px;align-items:center;justify-content:center;overflow:auto}
+.modal-bg.show{display:flex}.modal{width:100%;max-width:420px;max-height:90vh;overflow:auto;background:var(--sf);border:1px solid var(--gd);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.modal-title{font-family:var(--font-heading);font-size:1.05rem;color:var(--gd);margin-bottom:8px}
+.close-btn{width:100%;background:var(--sf2);color:var(--tx);border:1px solid var(--bd);padding:9px;border-radius:9px;font-family:inherit;cursor:pointer}
+.city-btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gd2);outline-offset:2px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+footer{width:100%;max-width:480px;text-align:center;padding:16px;font-size:.7rem;color:var(--mu);border-top:1px solid var(--bd);margin-top:6px}
+@media print{body>*:not(#rcpt){display:none!important}#rcpt{display:block!important;position:fixed;top:0;left:0;width:100%;background:#fff;color:#111;padding:24px 20px;font-family:var(--font-body);z-index:9999}}
+</style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#8b1e12">
+<meta name="application-name" content="Pujayo">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+
+</head>
+<body data-theme="dark">
+<header>
+  <div class="app-heading">
+    <strong class="app-name" id="appTitle" data-i18n="appTitle">পূজায়ো</strong>
+    <span class="app-sub" id="appSub"   data-i18n="appSub">Priest Fee Calculator</span>
+  </div>
+  <div class="top-bar">
+    <button class="t-btn active" onclick="setTheme('dark',this)">🌙 Dark</button>
+    <button class="t-btn" onclick="setTheme('light',this)">☀️ Light</button>
+    <button class="t-btn" onclick="setTheme('oled',this)">⚫ OLED</button>
+    <button class="t-btn" onclick="setTheme('hc',this)">◈ HC</button>
+  </div>
+  <div class="lang-bar">
+    <button class="l-btn active" onclick="setLang('bn',this)">বাং</button>
+    <button class="l-btn" onclick="setLang('en',this)">EN</button>
+    <button class="l-btn" onclick="setLang('hi',this)">हिं</button>
+  </div>
+</header>
+<main>
+  <div class="trial-bar active" id="trialBar"><span id="trialMsg">Trial status</span><span class="trial-days" id="trialDays"></span></div>
+  <div class="renewal-banner" id="renewalBanner"><span class="rb-msg" id="renewalMsg"></span><button class="rb-btn" onclick="showPayWall()">Renew</button></div>
+  <button class="multi-btn" id="multiDevBtn" onclick="showContact()" style="display:none">Multi-device request</button>
+  <div class="info data-i18n="infoText">পূজা-পার্বণে পুরোহিতের দক্ষিণা নির্ভর করে পূজার ধরন, সময়কাল ও অতিরিক্ত সেবার উপর।</div>
+
+  <div class="card no-print">
+    <div class="ct" data-i18n="sec_details">পূজার বিবরণ</div>
+    <label data-i18n="lbl_pujaType">পূজার ধরন</label>
+    <select id="pujaType" onchange="updateDuration();showChecklist();showSeason()"></select>
+    <div id="surgeTag" class="hidden"></div>
+    <div class="row2">
+      <div>
+        <label data-i18n="lbl_exp">পুরোহিতের অভিজ্ঞতা</label>
+        <select id="experience">
+          <option value="1" data-i18n-opt="exp0">নতুন (০–৫ বছর)</option>
+          <option value="1.5" selected data-i18n-opt="exp1">মধ্যম (৫–১৫ বছর)</option>
+          <option value="2" data-i18n-opt="exp2">বিশেষজ্ঞ (১৫+ বছর)</option>
+        </select>
+      </div>
+      <div>
+        <label data-i18n="lbl_loc">পূজার স্থান</label>
+        <input type="hidden" id="location" value="1"><div class="city-toggle" id="cityToggle">
+<button type="button" class="city-btn" data-city="0.8" onclick="setCity(0.8,this)"><span class="flag">🌾</span><span class="city-name" data-city-label="loc0">গ্রাম / মফস্বল</span></button>
+<button type="button" class="city-btn active" data-city="1" onclick="setCity(1,this)"><span class="flag">🏘️</span><span class="city-name" data-city-label="loc1">শহর</span></button>
+<button type="button" class="city-btn" data-city="1.25" onclick="setCity(1.25,this)"><span class="flag">🌆</span><span class="city-name" data-city-label="loc2">মহানগর</span></button>
+</div>
+      </div>
+    </div>
+    <div class="row2">
+      <div><label data-i18n="lbl_dur">সময়কাল (ঘণ্টা)</label><input type="number" id="duration" value="4" min="1" max="72"></div>
+      <div><label data-i18n="lbl_priests">পুরোহিত সংখ্যা</label><input type="number" id="priests" value="1" min="1" max="10"></div>
+    </div>
+    <label data-i18n="lbl_month">উৎসবের মাস (সার্জ চেক)</label>
+    <select id="festMonth" onchange="showSeason()">
+      <option value="1" data-i18n-opt="m1">জানুয়ারি</option><option value="2" data-i18n-opt="m2">ফেব্রুয়ারি</option>
+      <option value="3" data-i18n-opt="m3">মার্চ</option><option value="4" data-i18n-opt="m4">এপ্রিল</option>
+      <option value="5" data-i18n-opt="m5">মে</option><option value="6" data-i18n-opt="m6">জুন</option>
+      <option value="7" data-i18n-opt="m7">জুলাই</option><option value="8" data-i18n-opt="m8">আগস্ট</option>
+      <option value="9" data-i18n-opt="m9">সেপ্টেম্বর</option><option value="10" selected data-i18n-opt="m10">অক্টোবর</option>
+      <option value="11" data-i18n-opt="m11">নভেম্বর</option><option value="12" data-i18n-opt="m12">ডিসেম্বর</option>
+    </select>
+  </div>
+
+  <div class="card no-print">
+    <div class="ct" data-i18n="sec_extras">অতিরিক্ত সেবা</div>
+    <div class="extras">
+      <label class="chk-item" id="lx_samgri"><input type="checkbox" id="samgri" onchange="toggleChk('lx_samgri')"> <span data-i18n="ex_samgri">পূজার সামগ্রী</span></label>
+      <label class="chk-item" id="lx_travel"><input type="checkbox" id="travel" onchange="toggleChk('lx_travel')"> <span data-i18n="ex_travel">যাতায়াত খরচ</span></label>
+      <label class="chk-item" id="lx_sankalpa"><input type="checkbox" id="sankalpa" onchange="toggleChk('lx_sankalpa')"> <span data-i18n="ex_sankalpa">সংকল্প পাঠ</span></label>
+      <label class="chk-item" id="lx_homa"><input type="checkbox" id="homa" onchange="toggleChk('lx_homa')"> <span data-i18n="ex_homa">হোম / যজ্ঞ</span></label>
+      <label class="chk-item" id="lx_pushpanjali"><input type="checkbox" id="pushpanjali" onchange="toggleChk('lx_pushpanjali')"> <span data-i18n="ex_pushpanjali">পুষ্পাঞ্জলি</span></label>
+      <label class="chk-item" id="lx_prasad"><input type="checkbox" id="prasad" onchange="toggleChk('lx_prasad')"> <span data-i18n="ex_prasad">প্রসাদ বিতরণ</span></label>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <div class="ct" data-i18n="sec_bhog">ভোগ / প্রসাদ খরচ</div>
+    <div class="row2">
+      <div><label data-i18n="lbl_guests">অতিথি সংখ্যা</label><input type="number" id="guests" value="20" min="1" max="5000"></div>
+      <div>
+        <label data-i18n="lbl_bhogType">ভোগের ধরন</label>
+        <select id="bhogType">
+          <option value="35" data-i18n-opt="bt0">সাধারণ (ফল-মিষ্টি)</option>
+          <option value="80" selected data-i18n-opt="bt1">মাঝারি (রান্না ভোগ)</option>
+          <option value="150" data-i18n-opt="bt2">বিশেষ (পঞ্চব্যঞ্জন)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn2" onclick="calcBhog()" data-i18n="btn_bhog">ভোগ খরচ হিসাব করুন</button>
+    <div id="bhogResult" class="bhog-result hidden"></div>
+  </div>
+
+  <div class="card no-print">
+    <div class="ct" data-i18n="sec_checklist">সামগ্রী চেকলিস্ট</div>
+    <div class="checklist" id="checklistItems"></div>
+  </div>
+
+  <button class="btn no-print" onclick="calculate()" data-i18n="btn_calc">দক্ষিণা হিসাব করুন ▶</button>
+
+  <div class="card hidden" id="resultCard">
+    <div class="ct" data-i18n="sec_result">দক্ষিণার বিবরণ</div>
+    <div class="rg" id="resultGrid"></div>
+    <div class="tot"><span class="tl" data-i18n="lbl_total">মোট দক্ষিণা</span><span class="ta" id="totalAmt"></span></div>
+    <div class="note" data-i18n="resultNote">* আনুমানিক হিসাব। পুরোহিতের সাথে আলোচনা করে নির্ধারণ করুন।</div>
+    <div style="display:flex;gap:8px;margin-top:10px" class="no-print">
+      <button class="btn btn2" style="flex:1" onclick="saveEstimate()" data-i18n="btn_save">💾 সংরক্ষণ করুন</button>
+      <button class="btn btn2" style="flex:1" onclick="printReceipt()" data-i18n="btn_print">🖨️ প্রিন্ট রসিদ</button>
+    </div>
+  </div>
+
+  <div class="card no-print hidden" id="histCard">
+    <div class="ct" data-i18n="sec_history">সংরক্ষিত হিসাব</div>
+    <div id="histList"></div>
+    <button class="btn btn2" onclick="clearHistory()" data-i18n="btn_clearHist">সব মুছুন</button>
+  </div>
+</main>
+
+<div class="pay-wall" id="payWall">
+  <div class="pw-icon">⏰</div>
+  <div class="pw-title" id="pw_title">ট্রায়াল মেয়াদ শেষ</div>
+  <div class="pw-sub" id="pw_sub">আপনার ১৪ দিনের ট্রায়াল শেষ।<br>সম্পূর্ণ সুবিধা পেতে সাবস্ক্রাইব করুন।</div>
+  <div class="pw-box">
+    <div style="font-family:var(--font-heading);font-size:.95rem;color:var(--gd)" id="pw_plan">পূজায়ো — মাসিক প্ল্যান</div>
+    <div class="pw-amount">₹১৯৯<span style="font-size:1rem;font-weight:400;color:var(--mu)">/মাস</span></div>
+    <div class="upi-id"><small id="pw_upi_label">UPI তে পাঠান</small><strong id="pw_upi_id">9433082017@ybl</strong></div>
+    <a class="upi-btn" id="pw_upi_btn" href="upi://pay?pa=9433082017@ybl&pn=Pujayo&am=199&cu=INR&tn=Pujayo+Subscription">📱 UPI অ্যাপে পে করুন</a>
+    <div style="font-size:.72rem;color:var(--mu);margin-bottom:6px" id="pw_txn_label">পেমেন্টের পর Transaction ID লিখুন</div>
+    <input class="txn-input" id="pw_txn" type="text" placeholder="Transaction ID / UTR নম্বর">
+    <button class="act-btn" onclick="activateFromWall()" id="pw_activate">✅ অ্যাক্টিভেট করুন</button>
+    <div class="pay-msg" id="pw_msg"></div>
+    <div class="mid-note" id="pw_mid"></div><div class="mid-note">Payment is not verified automatically. This offline demo stores activation only on this browser/device; it is not secure licensing.</div>
+  </div>
+</div>
+
+<div class="modal-bg" id="contactModal">
+  <div class="modal">
+    <div class="modal-title" id="cf_title">📱 বহু-ডিভাইস অনুরোধ</div>
+    <div style="font-size:.75rem;color:var(--mu);margin-bottom:10px" id="cf_sub">একাধিক ডিভাইসে পূজায়ো ব্যবহার করতে নিচের ফর্মটি পূরণ করুন।</div>
+    <div class="cf-row">
+      <div><input class="cf-input" id="cf_name" type="text" placeholder="আপনার নাম *"></div>
+      <div><input class="cf-input" id="cf_email" type="email" placeholder="ই-মেইল *"></div>
+    </div>
+    <input class="cf-input" id="cf_txn_c" type="text" placeholder="Transaction ID / UTR *">
+    <div class="cf-row">
+      <div><input class="cf-input" id="cf_devices" type="number" min="2" max="10" placeholder="ডিভাইস সংখ্যা *"></div>
+      <div><input class="cf-input" id="cf_phone" type="tel" placeholder="মোবাইল নম্বর"></div>
+    </div>
+    <textarea class="cf-textarea" id="cf_message" placeholder="অতিরিক্ত তথ্য..."></textarea>
+    <button class="act-btn" onclick="submitContact()" style="margin-top:10px">📧 অনুরোধ পাঠান</button>
+    <button class="close-btn" onclick="closeContact()" style="margin-top:6px">বাতিল করুন</button>
+    <div id="cf_out" style="font-size:.75rem;text-align:center;margin-top:8px"></div>
+  </div>
+</div>
+<footer>© <span id="yr"></span> Manik Roy. All Rights Reserved.</footer>
+
+<script>
+const BASE={saraswati:800,durga:6000,kali:1500,lakshmi:700,ganesh:900,vivah:8000,annaprasan:2500,upanayana:3500,shraddha:2000,satyanarayan:1200,griha:2000,vastu:1800,navagraha:1500,hanuman:1100,manasa:1100,bishwakarma:1000,jagaddhatri:2500,kartik:1000,jamai_shashthi:800,ras:1800,dol:1200,charak:1500,namkaran:1800,brata:700,custom:1000};
+const DUR={saraswati:3,durga:48,kali:6,lakshmi:2,ganesh:3,vivah:12,annaprasan:4,upanayana:6,shraddha:5,satyanarayan:3,griha:4,vastu:4,navagraha:3,hanuman:3,manasa:4,bishwakarma:3,jagaddhatri:6,kartik:3,jamai_shashthi:2,ras:5,dol:3,charak:6,namkaran:3,brata:2,custom:4};
+const SURGE={durga:{9:1.3,10:1.3},kali:{10:1.25,11:1.25},jagaddhatri:{10:1.2,11:1.2},saraswati:{1:1.2,2:1.2},dol:{2:1.15,3:1.15},bishwakarma:{8:1.2,9:1.2},charak:{3:1.2,4:1.2},kartik:{10:1.15,11:1.15},lakshmi:{9:1.15,10:1.2}};
+const EXTRAS_AMT={samgri:500,travel:300,sankalpa:200,homa:800,pushpanjali:150,prasad:250};
+const CL={
+  saraswati:{
+    bn:['সরস্বতী প্রতিমা','বই-কলম (অঞ্জলির জন্য)','পুষ্প ও মালা','ধুনো ও ধূপ','পঞ্চপ্রদীপ','দধি-দুর্বা','নৈবেদ্য (ফল-মিষ্টি)','লাল পাড় শাড়ি'],
+    en:['Saraswati idol','Books & pen (for anjali)','Flowers & garlands','Dhuno & incense','Five-lamp diya','Curd & durba grass','Naivedya (fruits & sweets)','Red-bordered saree'],
+    hi:['सरस्वती प्रतिमा','किताबें और कलम (अंजलि के लिए)','फूल और माला','धुनो और अगरबत्ती','पंचप्रदीप','दही और दूर्वा','नैवेद्य (फल और मिठाई)','लाल पाड़ साड़ी']
+  },
+  durga:{
+    bn:['দুর্গা প্রতিমা','বেলপাতা','ষোড়শোপচার সামগ্রী','ধুনো ও ধূপ','পুষ্পাঞ্জলির ফুল','হোমের কাঠ','নৈবেদ্য ও ভোগ','লাল কাপড়','সন্ধি পূজার মালা','ঢাক-ঢোল ব্যবস্থা'],
+    en:['Durga idol','Bel leaves','Shodashopachara items','Dhuno & incense','Pushpanjali flowers','Homa firewood','Naivedya & bhog','Red cloth','Sandhi puja garland','Dhak-dhol arrangement'],
+    hi:['दुर्गा प्रतिमा','बेलपत्र','षोडशोपचार सामग्री','धुनो और अगरबत्ती','पुष्पांजलि फूल','होम की लकड़ी','नैवेद्य और भोग','लाल कपड़ा','संधि पूजा की माला','ढाक-ढोल व्यवस्था']
+  },
+  kali:{
+    bn:['কালী প্রতিমা','লাল জবা ফুল','নীল অপরাজিতা','মাটির প্রদীপ','ধুনো','নৈবেদ্য','লাল কাপড়','মিষ্টি ও ফল'],
+    en:['Kali idol','Red hibiscus flowers','Blue aparajita flowers','Clay lamp','Dhuno','Naivedya','Red cloth','Sweets & fruits'],
+    hi:['काली प्रतिमा','लाल जवा फूल','नीला अपराजिता','मिट्टी का दीपक','धुनो','नैवेद्य','लाल कपड़ा','मिठाई और फल']
+  },
+  vivah:{
+    bn:['বেদী ও মণ্ডপ','মঙ্গলঘট','লাজা (খই)','শালপাতা','ধান-দুর্বা','পুষ্পমালা','সপ্তপদীর ধান','হোমের কাঠ','তিল','আম্রপল্লব'],
+    en:['Vedic altar & canopy','Mangal ghata','Laaja (puffed rice)','Sal leaves','Rice & durba grass','Flower garlands','Saptapadi rice','Homa firewood','Sesame seeds','Mango leaves'],
+    hi:['वेदी और मंडप','मंगलघट','लाजा (खील)','साल पत्ते','धान-दूर्वा','फूलमाला','सप्तपदी का धान','होम की लकड़ी','तिल','आम्रपल्लव']
+  },
+  hanuman:{
+    bn:['হনুমান প্রতিমা / ছবি','সিঁদুর','লাল ফুল','কলা ও ফল','তিল ও গুড়','দীপ ও ধূপ','হনুমান চালিশা','লাল কাপড়'],
+    en:['Hanuman idol / photo','Sindoor','Red flowers','Banana & fruits','Sesame & jaggery','Lamp & incense','Hanuman Chalisa','Red cloth'],
+    hi:['हनुमान प्रतिमा / फोटो','सिंदूर','लाल फूल','केला और फल','तिल और गुड़','दीप और धूप','हनुमान चालीसा','लाल कपड़ा']
+  },
+  lakshmi:{
+    bn:['লক্ষ্মী প্রতিমা','ধানের ছড়া','পদ্ম ফুল','ষোড়শোপচার','আলপনা সামগ্রী','নৈবেদ্য','প্রদীপ','সাদা কাপড়'],
+    en:['Lakshmi idol','Paddy sheaf','Lotus flowers','Shodashopachara items','Alpona materials','Naivedya','Lamp','White cloth'],
+    hi:['लक्ष्मी प्रतिमा','धान की बाली','कमल के फूल','षोडशोपचार','अल्पना सामग्री','नैवेद्य','दीपक','सफेद कपड़ा']
+  },
+  default:{
+    bn:['ফুল ও মালা','ধুনো ও ধূপকাঠি','পঞ্চপ্রদীপ','নৈবেদ্য (ফল-মিষ্টি)','কলাপাতা','দূর্বাঘাস','পঞ্চামৃত উপকরণ','লাল বা হলুদ কাপড়'],
+    en:['Flowers & garlands','Dhuno & incense sticks','Five-lamp diya','Naivedya (fruits & sweets)','Banana leaf','Durba grass','Panchamrit ingredients','Red or yellow cloth'],
+    hi:['फूल और माला','धुनो और अगरबत्ती','पंचप्रदीप','नैवेद्य (फल और मिठाई)','केले का पत्ता','दूर्वा घास','पंचामृत सामग्री','लाल या पीला कपड़ा']
+  }
+};
+
+const L={
+bn:{
+  appTitle:'পূজায়ো',appSub:'পুরোহিত দক্ষিণা ক্যালকুলেটর',
+  infoText:'পূজা-পার্বণে পুরোহিতের দক্ষিণা নির্ভর করে পূজার ধরন, সময়কাল ও অতিরিক্ত সেবার উপর।',
+  sec_details:'পূজার বিবরণ',lbl_pujaType:'পূজার ধরন',
+  saraswati:'সরস্বতী পূজা',durga:'দুর্গাপূজা (পঞ্চমী–দশমী)',kali:'কালীপূজা',lakshmi:'লক্ষ্মীপূজা',ganesh:'গণেশ পূজা',vivah:'বিবাহ (সম্পূর্ণ)',annaprasan:'অন্নপ্রাশন',upanayana:'উপনয়ন / পৈতা',shraddha:'শ্রাদ্ধ / অন্ত্যেষ্টি',satyanarayan:'সত্যনারায়ণ পূজা',griha:'গৃহপ্রবেশ',vastu:'বাস্তু শান্তি',navagraha:'নবগ্রহ পূজা',hanuman:'হনুমান পূজা',manasa:'মনসা পূজা',bishwakarma:'বিশ্বকর্মা পূজা',jagaddhatri:'জগদ্ধাত্রী পূজা',kartik:'কার্তিক পূজা',jamai_shashthi:'জামাই ষষ্ঠী',ras:'রাস পূজা / রাসলীলা',dol:'দোলযাত্রা / হোলি পূজা',charak:'চড়ক পূজা / গাজন',namkaran:'নামকরণ সংস্কার',brata:'ব্রত উদযাপন',custom:'অন্যান্য / কাস্টম',
+  lbl_exp:'পুরোহিতের অভিজ্ঞতা',exp0:'নতুন (০–৫ বছর)',exp1:'মধ্যম (৫–১৫ বছর)',exp2:'বিশেষজ্ঞ (১৫+ বছর)',
+  lbl_loc:'পূজার স্থান',loc0:'গ্রাম / মফস্বল',loc1:'শহর',loc2:'মহানগর (কলকাতা)',
+  lbl_dur:'সময়কাল (ঘণ্টা)',lbl_priests:'পুরোহিত সংখ্যা',
+  lbl_month:'উৎসবের মাস (সার্জ চেক)',m1:'জানুয়ারি',m2:'ফেব্রুয়ারি',m3:'মার্চ',m4:'এপ্রিল',m5:'মে',m6:'জুন',m7:'জুলাই',m8:'আগস্ট',m9:'সেপ্টেম্বর',m10:'অক্টোবর',m11:'নভেম্বর',m12:'ডিসেম্বর',
+  sec_extras:'অতিরিক্ত সেবা',ex_samgri:'পূজার সামগ্রী',ex_travel:'যাতায়াত খরচ',ex_sankalpa:'সংকল্প পাঠ',ex_homa:'হোম / যজ্ঞ',ex_pushpanjali:'পুষ্পাঞ্জলি',ex_prasad:'প্রসাদ বিতরণ',
+  sec_bhog:'ভোগ / প্রসাদ খরচ',lbl_guests:'অতিথি সংখ্যা',lbl_bhogType:'ভোগের ধরন',bt0:'সাধারণ (ফল-মিষ্টি)',bt1:'মাঝারি (রান্না ভোগ)',bt2:'বিশেষ (পঞ্চব্যঞ্জন)',btn_bhog:'ভোগ খরচ হিসাব করুন',
+  sec_checklist:'সামগ্রী চেকলিস্ট',btn_calc:'দক্ষিণা হিসাব করুন ▶',
+  sec_result:'দক্ষিণার বিবরণ',lbl_total:'মোট দক্ষিণা',resultNote:'* আনুমানিক হিসাব। পুরোহিতের সাথে আলোচনা করে নির্ধারণ করুন।',
+  btn_save:'💾 সংরক্ষণ করুন',btn_print:'🖨️ প্রিন্ট রসিদ',
+  sec_history:'সংরক্ষিত হিসাব',btn_clearHist:'সব মুছুন',
+  surge_lbl:'🔥 উৎসব মরসুম সার্জ',r_type:'পূজার ধরন',r_base:'ভিত্তি দক্ষিণা',r_surge:'মরসুম সার্জ',r_sub:'পুরোহিত মোট',r_range:'প্রস্তাবিত পরিসর',
+  bhog_pp:'প্রতি জন',bhog_guests:'অতিথি',bhog_total:'মোট ভোগ খরচ',w_priests:'পুরোহিত',
+  footerSub:'পূজায়ো — Priest Fee Calculator'
+,opt_exp0:'নতুন (০–৫ বছর)',opt_exp1:'মধ্যম (৫–১৫ বছর)',opt_exp2:'বিশেষজ্ঞ (১৫+ বছর)',opt_loc0:'कोलकाता',opt_loc1:'मुंबई',opt_loc2:'दिल्ली',opt_loc3:'बेंगलुरु',opt_loc4:'न्यू यॉर्क',opt_loc5:'लंदन',opt_bhog0:'সাধারণ (ফল-মিষ্টি)',opt_bhog1:'মাঝারি (রান্না ভোগ)',opt_bhog2:'বিশেষ (পঞ্চব্যঞ্জন)',opt_m1:'জানুয়ারি',opt_m2:'ফেব্রুয়ারি',opt_m3:'মার্চ',opt_m4:'এপ্রিল',opt_m5:'মে',opt_m6:'জুন',opt_m7:'জুলাই',opt_m8:'আগস্ট',opt_m9:'সেপ্টেম্বর',opt_m10:'অক্টোবর',opt_m11:'নভেম্বর',opt_m12:'ডিসেম্বর',trial_active:'✅ ট্রায়াল সক্রিয়',trial_paid:'✅ সক্রিয় সদস্যতা',pw_title:'ট্রায়াল মেয়াদ শেষ'},
+en:{
+  appTitle:'Pujayo',appSub:'Priest Fee Calculator',
+  infoText:'Puja fees depend on puja type, duration, and additional services. This calculator gives an estimate.',
+  sec_details:'Puja Details',lbl_pujaType:'Puja Type',
+  saraswati:'Saraswati Puja',durga:'Durga Puja (Panchami–Dashami)',kali:'Kali Puja',lakshmi:'Lakshmi Puja',ganesh:'Ganesh Puja',vivah:'Wedding (complete)',annaprasan:'Annaprasan',upanayana:'Upanayana / Thread Ceremony',shraddha:'Shraddha / Last Rites',satyanarayan:'Satyanarayan Puja',griha:'Griha Prabesh',vastu:'Vastu Shanti',navagraha:'Navagraha Puja',hanuman:'Hanuman Puja',manasa:'Manasa Puja',bishwakarma:'Bishwakarma Puja',jagaddhatri:'Jagaddhatri Puja',kartik:'Kartik Puja',jamai_shashthi:'Jamai Shashthi',ras:'Ras Puja / Raslila',dol:'Dol Yatra / Holi Puja',charak:'Charak Puja / Gajan',namkaran:'Namkaran Ceremony',brata:'Brata (General)',custom:'Other / Custom',
+  lbl_exp:'Priest Experience',exp0:'Junior (0–5 yrs)',exp1:'Intermediate (5–15 yrs)',exp2:'Expert (15+ yrs)',
+  lbl_loc:'Location',loc0:'Village / Rural',loc1:'Town',loc2:'Metro (Kolkata)',
+  lbl_dur:'Duration (hrs)',lbl_priests:'No. of Priests',
+  lbl_month:'Festival Month (surge check)',m1:'January',m2:'February',m3:'March',m4:'April',m5:'May',m6:'June',m7:'July',m8:'August',m9:'September',m10:'October',m11:'November',m12:'December',
+  sec_extras:'Additional Services',ex_samgri:'Puja Samagri',ex_travel:'Travel Allowance',ex_sankalpa:'Sankalpa Recitation',ex_homa:'Homa / Yajna',ex_pushpanjali:'Pushpanjali',ex_prasad:'Prasad Distribution',
+  sec_bhog:'Bhog / Prasad Cost',lbl_guests:'No. of Guests',lbl_bhogType:'Bhog Type',bt0:'Simple (fruit & sweets)',bt1:'Medium (cooked bhog)',bt2:'Grand (full feast)',btn_bhog:'Calculate Bhog Cost',
+  sec_checklist:'Samagri Checklist',btn_calc:'Calculate Fee ▶',
+  sec_result:'Fee Breakdown',lbl_total:'Total Dakshina',resultNote:'* Approximate estimate. Please confirm with your purohit.',
+  btn_save:'💾 Save Estimate',btn_print:'🖨️ Print Receipt',
+  sec_history:'Saved Estimates',btn_clearHist:'Clear All',
+  surge_lbl:'🔥 Peak Season Surge',r_type:'Puja Type',r_base:'Base Fee',r_surge:'Season Surge',r_sub:'Priest Subtotal',r_range:'Suggested Range',
+  bhog_pp:'Per person',bhog_guests:'Guests',bhog_total:'Total Bhog Cost',w_priests:'priest(s)',
+  footerSub:'Purohit Dakshina Calculator | Bengali Purohit Fee'
+,opt_exp0:'Junior (0–5 yrs)',opt_exp1:'Intermediate (5–15 yrs)',opt_exp2:'Expert (15+ yrs)',opt_loc0:'कोलकाता',opt_loc1:'मुंबई',opt_loc2:'दिल्ली',opt_bhog0:'Simple (Fruits & Sweets)',opt_bhog1:'Medium (Cooked Bhog)',opt_bhog2:'Grand (Full Course)',opt_m1:'January',opt_m2:'February',opt_m3:'March',opt_m4:'April',opt_m5:'May',opt_m6:'June',opt_m7:'July',opt_m8:'August',opt_m9:'September',opt_m10:'October',opt_m11:'November',opt_m12:'December',trial_active:'✅ Trial Active',trial_paid:'✅ Active Subscription',pw_title:'Trial Expired'},
+hi:{
+  appTitle:'पूजायो',appSub:'पुरोहित दक्षिणा कैलकुलेटर',
+  infoText:'पूजा में पुरोहित दक्षिणा पूजा प्रकार, अवधि और अतिरिक्त सेवाओं पर निर्भर करती है।',
+  sec_details:'पूजा विवरण',lbl_pujaType:'पूजा का प्रकार',
+  saraswati:'सरस्वती पूजा',durga:'दुर्गा पूजा (पंचमी–दशमी)',kali:'काली पूजा',lakshmi:'लक्ष्मी पूजा',ganesh:'गणेश पूजा',vivah:'विवाह (संपूर्ण)',annaprasan:'अन्नप्राशन',upanayana:'उपनयन / यज्ञोपवीत',shraddha:'श्राद्ध / अंत्येष्टि',satyanarayan:'सत्यनारायण पूजा',griha:'गृहप्रवेश',vastu:'वास्तु शांति',navagraha:'नवग्रह पूजा',hanuman:'हनुमान पूजा',manasa:'मनसा पूजा',bishwakarma:'विश्वकर्मा पूजा',jagaddhatri:'जगद्धात्री पूजा',kartik:'कार्तिक पूजा',jamai_shashthi:'जामाई षष्ठी',ras:'रास पूजा / रासलीला',dol:'दोलयात्रा / होली पूजा',charak:'चड़क पूजा / गाजन',namkaran:'नामकरण संस्कार',brata:'व्रत (सामान्य)',custom:'अन्य / कस्टम',
+  lbl_exp:'पुरोहित अनुभव',exp0:'नया (०–५ वर्ष)',exp1:'मध्यम (५–१५ वर्ष)',exp2:'विशेषज्ञ (१५+ वर्ष)',
+  lbl_loc:'स्थान',loc0:'गांव / ग्रामीण',loc1:'शहर',loc2:'महानगर (कोलकाता)',
+  lbl_dur:'अवधि (घंटे)',lbl_priests:'पुरोहित संख्या',
+  lbl_month:'उत्सव माह (सर्ज जांच)',m1:'जनवरी',m2:'फरवरी',m3:'मार्च',m4:'अप्रैल',m5:'मई',m6:'जून',m7:'जुलाई',m8:'अगस्त',m9:'सितंबर',m10:'अक्टूबर',m11:'नवंबर',m12:'दिसंबर',
+  sec_extras:'अतिरिक्त सेवाएं',ex_samgri:'पूजा सामग्री',ex_travel:'यात्रा भत्ता',ex_sankalpa:'संकल्प पाठ',ex_homa:'होम / यज्ञ',ex_pushpanjali:'पुष्पांजलि',ex_prasad:'प्रसाद वितरण',
+  sec_bhog:'भोग / प्रसाद लागत',lbl_guests:'अतिथि संख्या',lbl_bhogType:'भोग प्रकार',bt0:'सादा (फल-मिठाई)',bt1:'मध्यम (पका भोग)',bt2:'विशेष (पंचव्यंजन)',btn_bhog:'भोग लागत गणना करें',
+  sec_checklist:'सामग्री चेकलिस्ट',btn_calc:'दक्षिणा गणना करें ▶',
+  sec_result:'दक्षिणा विवरण',lbl_total:'कुल दक्षिणा',resultNote:'* अनुमानित हिसाब। पुरोहित से चर्चा करके तय करें।',
+  btn_save:'💾 सहेजें',btn_print:'🖨️ रसीद प्रिंट करें',
+  sec_history:'सहेजे गए अनुमान',btn_clearHist:'सभी हटाएं',
+  surge_lbl:'🔥 त्योहारी सीजन सर्ज',r_type:'पूजा प्रकार',r_base:'आधार दक्षिणा',r_surge:'मौसमी वृद्धि',r_sub:'पुरोहित उप-योग',r_range:'सुझाई गई सीमा',
+  bhog_pp:'प्रति व्यक्ति',bhog_guests:'अतिथि',bhog_total:'कुल भोग लागत',w_priests:'पुरोहित',
+  footerSub:'पुरोहित दक्षिणा कैलकुलेटर | Bengali Purohit Fee'
+,opt_exp0:'नया (0–5 वर्ष)',opt_exp1:'मध्यम (5–15 वर्ष)',opt_exp2:'विशेषज्ञ (15+ वर्ष)',opt_loc0:'कोलकाता',opt_loc1:'मुंबई',opt_loc2:'दिल्ली',opt_bhog0:'साधारण (फल-मिठाई)',opt_bhog1:'मध्यम (पका भोग)',opt_bhog2:'विशेष (पंचव्यंजन)',opt_m1:'जनवरी',opt_m2:'फरवरी',opt_m3:'मार्च',opt_m4:'अप्रैल',opt_m5:'मई',opt_m6:'जून',opt_m7:'जुलाई',opt_m8:'अगस्त',opt_m9:'सितंबर',opt_m10:'अक्टूबर',opt_m11:'नवंबर',opt_m12:'दिसंबर',trial_active:'✅ ट्रायल सक्रिय',trial_paid:'✅ सक्रिय सदस्यता',pw_title:'ट्रायल समाप्त'}
+};
+
+window.lang='bn'; let lang=window.lang, lastResult=null;
+function t(k){const l=window.lang||'bn';return(L[l]&&L[l][k])||L.bn[k]||k;}
+const BN_DIGITS=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+const HI_DIGITS=['०','१','२','३','४','५','६','७','८','९'];
+function toLocalDigits(str,lang){
+  if(lang==='bn') return str.replace(/\d/g,d=>BN_DIGITS[d]);
+  if(lang==='hi') return str.replace(/\d/g,d=>HI_DIGITS[d]);
+  return str;
+}
+function fmt(n){
+  const l=window.lang||'bn';
+  const num=Math.round(n).toLocaleString('en-IN');
+  return '₹'+toLocalDigits(num,l);
+}
+
+function applyLang(){
+  const l=window.lang||'bn';
+  const Ll=L[l]||L.bn;
+  // Update all data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    const val=Ll[key]||L.bn[key]||key;
+    if(el.childElementCount===0){el.textContent=val;}
+    else{
+      let done=false;
+      el.childNodes.forEach(n=>{if(!done&&n.nodeType===3){n.textContent=val;done=true;}});
+      if(!done)el.insertBefore(document.createTextNode(val),el.firstChild);
+    }
+  });
+  document.querySelectorAll('[data-city-label]').forEach(el=>{const k=el.getAttribute('data-city-label');el.textContent=Ll[k]||L.bn[k]||k;});
+  // Rebuild the puja list whenever the language changes. The list has its
+  // own bn/en/hi labels and is not covered by the data-i18n option handler.
+  buildPujaSelect();
+  // Translate static select options
+  const exp=document.getElementById('experience');
+  if(exp){const v=exp.value;exp.innerHTML=`<option value="1">${Ll.opt_exp0}</option><option value="1.5">${Ll.opt_exp1}</option><option value="2">${Ll.opt_exp2}</option>`;exp.value=v||'1.5';}
+  const btyp=document.getElementById('bhogType');
+  if(btyp){const v=btyp.value;btyp.innerHTML=`<option value="35">${Ll.opt_bhog0}</option><option value="80">${Ll.opt_bhog1}</option><option value="150">${Ll.opt_bhog2}</option>`;btyp.value=v||'80';}
+  const fm=document.getElementById('festMonth');
+  if(fm){const v=fm.value;fm.innerHTML=[1,2,3,4,5,6,7,8,9,10,11,12].map(i=>`<option value="${i}">${Ll['opt_m'+i]}</option>`).join('');fm.value=v||'10';}
+  if(typeof checkAccess==="function")checkAccess();
+  showChecklist();
+  if(lastResult&&lastResult.raw&&document.getElementById('resultCard').style.display!=='none')renderResult();
+  
+  
+}
+
+function setTheme(th,el){
+  document.body.setAttribute('data-theme',th);
+  document.querySelectorAll('.t-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  localStorage.setItem('ph_theme',th);
+}
+
+const PUJAS=[
+  {v:'annaprasan',    bn:'অন্নপ্রাশন',              en:'Annaprasan',             hi:'अन्नप्राशन'},
+  {v:'bishwakarma',   bn:'বিশ্বকর্মা পূজা',          en:'Vishwakarma Puja',       hi:'विश्वकर्मा पूजा'},
+  {v:'brata',         bn:'ব্রত উদযাপন',              en:'Brata / Vrat',           hi:'व्रत उद्यापन'},
+  {v:'charak',        bn:'চড়ক পূজা / গাজন',          en:'Charak Puja',            hi:'चड़क पूजा / गाजन'},
+  {v:'dol',           bn:'দোলযাত্রা / হোলি পূজা',   en:'Dol Yatra / Holi Puja', hi:'दोलयात्रा / होली पूजा'},
+  {v:'durga',         bn:'দুর্গাপূজা',               en:'Durga Puja',             hi:'दुर्गा पूजा'},
+  {v:'ganesh',        bn:'গণেশ পূজা',                en:'Ganesh Puja',            hi:'गणेश पूजा'},
+  {v:'griha',         bn:'গৃহপ্রবেশ',                en:'Griha Pravesh',          hi:'गृहप्रवेश'},
+  {v:'hanuman',       bn:'হনুমান পূজা',              en:'Hanuman Puja',           hi:'हनुमान पूजा'},
+  {v:'jagaddhatri',   bn:'জগদ্ধাত্রী পূজা',          en:'Jagaddhatri Puja',       hi:'जगद्धात्री पूजा'},
+  {v:'jamai_shashthi',bn:'জামাই ষষ্ঠী',              en:'Jamai Shashthi',         hi:'जामाई षष्ठी'},
+  {v:'kali',          bn:'কালীপূজা',                 en:'Kali Puja',              hi:'काली पूजा'},
+  {v:'kartik',        bn:'কার্তিক পূজা',             en:'Kartik Puja',            hi:'कार्तिक पूजा'},
+  {v:'lakshmi',       bn:'লক্ষ্মীপূজা',              en:'Lakshmi Puja',           hi:'लक्ष्मी पूजा'},
+  {v:'manasa',        bn:'মনসা পূজা',                en:'Manasa Puja',            hi:'मनसा पूजा'},
+  {v:'namkaran',      bn:'নামকরণ সংস্কার',           en:'Namkaran Sanskar',       hi:'नामकरण संस्कार'},
+  {v:'navagraha',     bn:'নবগ্রহ পূজা',              en:'Navagraha Puja',         hi:'नवग्रह पूजा'},
+  {v:'ras',           bn:'রাস পূজা / রাসলীলা',       en:'Ras Puja / Raas Leela', hi:'रास पूजा / रासलीला'},
+  {v:'saraswati',     bn:'সরস্বতী পূজা',             en:'Saraswati Puja',         hi:'सरस्वती पूजा'},
+  {v:'satyanarayan',  bn:'সত্যনারায়ণ পূজা',         en:'Satyanarayan Puja',      hi:'सत्यनारायण पूजा'},
+  {v:'shraddha',      bn:'শ্রাদ্ধ / অন্ত্যেষ্টি',    en:'Shraddha / Antyesti',   hi:'श्राद्ध / अन्त्येष्टि'},
+  {v:'upanayana',     bn:'উপনয়ন / পৈতা',            en:'Upanayana / Paita',      hi:'उपनयन / पैता'},
+  {v:'vastu',         bn:'বাস্তু শান্তি',             en:'Vastu Shanti',           hi:'वास्तु शान्ति'},
+  {v:'vivah',         bn:'বিবাহ (সম্পূর্ণ)',          en:'Vivah (Full Ceremony)',  hi:'विवाह (सम्पूर्ण)'},
+  {v:'custom',        bn:'অন্যান্য / কাস্টম',        en:'Other / Custom',         hi:'अन्य / कस्टम'}
+];
+function buildPujaSelect(){
+  const sel=document.getElementById('pujaType');
+  if(!sel)return;
+  const cur=sel.value;
+  const l=window.lang||'bn';
+  const locale=l==='bn'?'bn-BD':l==='hi'?'hi-IN':'en-US';
+  const sorted=[...PUJAS].sort((a,b)=>{
+    if(a.v==='custom')return 1;
+    if(b.v==='custom')return -1;
+    return (a[l]||a.bn).localeCompare(b[l]||b.bn,locale);
+  });
+  sel.innerHTML=sorted.map(p=>`<option value="${p.v}"${p.v===cur?' selected':''}>${p[l]||p.bn}</option>`).join('');
+  if(!cur||cur==='')sel.value=sorted[0].v;
+}
+const FONTS={
+  bn:{body:"'Noto Sans Bengali',sans-serif",heading:"'Tiro Bangla',serif"},
+  en:{body:"'Poppins',sans-serif",heading:"'Playfair Display',serif"},
+  hi:{body:"'Noto Sans Devanagari',sans-serif",heading:"'Tiro Devanagari',serif"}
+};
+function setCityFont(l){
+  var f=(FONTS[l]||FONTS.bn).body;
+  var s=document.getElementById('_cf');
+  if(!s){s=document.createElement('style');s.id='_cf';document.head.appendChild(s);}
+  s.textContent='.city-btn,.city-btn .city-name,.city-toggle *{font-family:'+f+' !important}';
+}
+function applyFont(l){
+  const f=FONTS[l]||FONTS.bn;
+  document.body.classList.remove('lang-bn','lang-en','lang-hi');
+  document.body.classList.add('lang-'+(l||'bn'));
+  document.documentElement.style.setProperty('--font-body',f.body);
+  document.documentElement.style.setProperty('--font-heading',f.heading);
+}
+function setLang(l,el){
+  lang=l;window.lang=l;applyFont(l);
+  document.querySelectorAll('.l-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  applyLang();
+  showChecklist();
+  showSeason();
+  renderHistory();
+  localStorage.setItem('ph_lang',l);
+}
+function toggleChk(id){const el=document.getElementById(id);el.classList.toggle('on',el.querySelector('input').checked);}
+function updateDuration(){document.getElementById('duration').value=DUR[document.getElementById('pujaType').value]||4;}
+
+function showSeason(){
+  const type=document.getElementById('pujaType').value,mo=+document.getElementById('festMonth').value;
+  const tag=document.getElementById('surgeTag'),s=SURGE[type];
+  if(s&&s[mo]){tag.classList.remove('hidden');tag.innerHTML=`<span class="surge-tag">${t('surge_lbl')}: ×${s[mo]}</span>`;}
+  else tag.classList.add('hidden');
+}
+
+function showChecklist(){
+  const type=document.getElementById('pujaType').value||'default';
+  const cl=CL[type]||CL.default;
+  const l=window.lang||'bn';
+  const items=cl[l]||cl.bn;
+  document.getElementById('checklistItems').innerHTML=items.map((item,i)=>
+    `<label class="cli" id="cl${i}"><input type="checkbox" onchange="document.getElementById('cl${i}').classList.toggle('done',this.checked)"> ${item}</label>`
+  ).join('');
+}
+
+function calcBhog(){
+  const guestInput=document.getElementById('guests');
+  const guests=Math.min(5000,Math.max(1,Math.floor(Number(guestInput.value)||20)));
+  guestInput.value=guests;
+  const loc=Number(document.getElementById('location').value)||1;
+  const pp=Math.round(+document.getElementById('bhogType').value*loc);
+  const total=guests*pp;
+  const d=document.getElementById('bhogResult');
+  d.classList.remove('hidden');
+  d.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--mu);font-size:.77rem">${t('bhog_pp')}: ${fmt(pp)}</span><span style="color:var(--mu);font-size:.77rem">${t('bhog_guests')}: ${guests}</span></div><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--gd);font-family:'Tiro Bangla',serif">${t('bhog_total')}</span><span style="color:var(--gd2);font-family:'Tiro Bangla',serif;font-size:1.15rem;font-weight:700">${fmt(total)}</span></div>`;
+}
+
+function renderResult(){
+  if(!lastResult||!lastResult.raw) return;
+  const r=lastResult.raw;
+  const typeName=document.getElementById('pujaType').options[document.getElementById('pujaType').selectedIndex].text;
+  let rows=`<div class="rl">${t('r_type')}</div><div class="rv">${typeName}</div>
+<div class="rl">${t('r_base')}</div><div class="rv">${fmt(r.base)}</div>`;
+  if(r.surge>1) rows+=`<div class="rl">${t('r_surge')} ×${r.surge}</div><div class="rv">${fmt(r.surgedBase)}</div>`;
+  rows+=`<div class="rl">${t('r_sub')} ×${r.priests}</div><div class="rv">${fmt(r.priestFee)}</div><div class="dv"></div>`;
+  r.extras.forEach(e=>{
+    rows+=`<div class="rl">${t('ex_'+e.key)}</div><div class="rv">${fmt(e.amt)}</div>`;
+  });
+  if(r.extras.length) rows+=`<div class="dv"></div>`;
+  rows+=`<div class="rl">${t('r_range')}</div><div class="rv">${fmt(r.low)} – ${fmt(r.high)}</div>`;
+  document.getElementById('resultGrid').innerHTML=rows;
+  document.getElementById('totalAmt').textContent=fmt(r.total);
+}
+
+function calculate(){
+  const type=document.getElementById('pujaType').value;
+  const exp=+document.getElementById('experience').value;
+  const loc=+document.getElementById('location').value;
+  const durationInput=document.getElementById('duration');
+  const priestsInput=document.getElementById('priests');
+  const hrs=Math.min(72,Math.max(1,Number(durationInput.value)||1));
+  const priests=Math.min(10,Math.max(1,Math.floor(Number(priestsInput.value)||1)));
+  durationInput.value=hrs; priestsInput.value=priests;
+  const mo=Math.min(12,Math.max(1,Number(document.getElementById('festMonth').value)||1));
+  const surge=(SURGE[type]&&SURGE[type][mo])||1;
+  let base=BASE[type]||1000;
+  const defH=DUR[type]||4;
+  if(hrs!==defH)base=base*(hrs/defH);
+  base=Math.round(base*exp*loc);
+  const surgedBase=Math.round(base*surge),priestFee=surgedBase*priests;
+  const extras=[];
+  ['samgri','travel','sankalpa','homa','pushpanjali','prasad'].forEach(k=>{
+    if(document.getElementById(k).checked){
+      extras.push({key:k,amt:Math.round(EXTRAS_AMT[k]*loc*surge)});
+    }
+  });
+  const extrasTotal=extras.reduce((s,e)=>s+e.amt,0);
+  const total=priestFee+extrasTotal,low=Math.round(total*.85),high=Math.round(total*1.15);
+  lastResult={
+    type:document.getElementById('pujaType').options[document.getElementById('pujaType').selectedIndex].text,
+    total,surge,priests,date:new Date().toLocaleDateString('en-IN'),
+    raw:{base,surgedBase,priestFee,surge,priests,extras,extrasTotal,total,low,high}
+  };
+  renderResult();
+  const rc=document.getElementById('resultCard');
+  rc.classList.remove('hidden');
+  rc.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function readHistory(){try{const v=JSON.parse(localStorage.getItem('ph_hist')||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function saveEstimate(){
+  if(!lastResult)return;
+  const h=readHistory();
+  h.unshift(lastResult);if(h.length>10)h.pop();
+  localStorage.setItem('ph_hist',JSON.stringify(h));renderHistory();
+}
+function renderHistory(){
+  const h=readHistory();
+  const hc=document.getElementById('histCard'),hl=document.getElementById('histList');
+  if(!h.length){hc.classList.add('hidden');return;}
+  hc.classList.remove('hidden');
+  hl.innerHTML=h.map((e,i)=>`<div class="hist-item"><button class="hist-del" onclick="delHist(${i})">✕</button><strong>${e.type}</strong>${fmt(e.total)} · ${e.priests} ${t('w_priests')}${e.surge>1?' 🔥':''} · ${e.date}</div>`).join('');
+}
+function delHist(i){const h=readHistory();h.splice(i,1);localStorage.setItem('ph_hist',JSON.stringify(h));renderHistory();}
+function clearHistory(){localStorage.removeItem('ph_hist');renderHistory();}
+
+function printReceipt(){
+  if(!lastResult||!lastResult.raw)return;
+  const existing=document.getElementById('rcpt');if(existing)existing.remove();
+  const r=lastResult.raw;
+  const typeName=document.getElementById('pujaType').options[document.getElementById('pujaType').selectedIndex].text;
+
+  // Build rows from raw data — 100% hardcoded black styles, zero CSS variables
+  const S={label:'font-size:.82rem;color:#000;padding:5px 0;border-bottom:1px solid #ccc',val:'font-size:.82rem;color:#000;text-align:right;padding:5px 0;border-bottom:1px solid #ccc',divider:'grid-column:1/-1;height:2px;background:#000;margin:6px 0'};
+  let rows=`<div style="${S.label}">${t('r_type')}</div><div style="${S.val}">${typeName}</div>`;
+  rows+=`<div style="${S.label}">${t('r_base')}</div><div style="${S.val}">${fmt(r.base)}</div>`;
+  if(r.surge>1)rows+=`<div style="${S.label}">${t('r_surge')} \xd7${r.surge}</div><div style="${S.val}">${fmt(r.surgedBase)}</div>`;
+  rows+=`<div style="${S.label}">${t('r_sub')} \xd7${r.priests}</div><div style="${S.val}">${fmt(r.priestFee)}</div>`;
+  if(r.extras.length){
+    rows+=`<div style="${S.divider}"></div>`;
+    r.extras.forEach(e=>{rows+=`<div style="${S.label}">${t('ex_'+e.key)}</div><div style="${S.val}">${fmt(e.amt)}</div>`;});
+  }
+  rows+=`<div style="${S.divider}"></div>`;
+  rows+=`<div style="${S.label}">${t('r_range')}</div><div style="${S.val}">${fmt(r.low)} \u2013 ${fmt(r.high)}</div>`;
+
+  const div=document.createElement('div');div.id='rcpt';
+  div.setAttribute('style','background:#fff;color:#000;font-family:\'Noto Sans Bengali\',sans-serif');
+  div.innerHTML=`
+    <div style="text-align:center;border-bottom:3px solid #000;padding-bottom:14px;margin-bottom:16px">
+      <div style="font-size:2rem;font-weight:900;color:#000;letter-spacing:2px">${t('appTitle')}</div>
+      <div style="font-size:.75rem;color:#000;margin-top:4px;letter-spacing:1px;text-transform:uppercase">${t('appSub')}</div>
+      <div style="font-size:.72rem;color:#000;margin-top:5px">${lastResult.date}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:0 12px;margin-bottom:14px">${rows}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;border:2px solid #000;border-radius:4px;padding:10px 14px;margin-bottom:12px">
+      <span style="font-size:1rem;font-weight:700;color:#000">${t('lbl_total')}</span>
+      <span style="font-size:1.4rem;font-weight:900;color:#000">${fmt(r.total)}</span>
+    </div>
+    <div style="font-size:.7rem;color:#000;text-align:center;line-height:1.6;margin-bottom:14px">${t('resultNote')}</div>
+    <div style="text-align:center;font-size:.68rem;color:#000;padding-top:10px;border-top:1px solid #000">
+      \xa9 ${new Date().getFullYear()} Manik Roy. All Rights Reserved.
+    </div>`;
+  document.body.appendChild(div);
+  window.print();
+  setTimeout(()=>{const el=document.getElementById('rcpt');if(el)el.remove();},600);
+}
+
+function setCity(val,el){
+  const n=Number(val);
+  if(!Number.isFinite(n))return;
+  document.getElementById('location').value=String(n);
+  document.querySelectorAll('.city-btn').forEach(b=>b.classList.toggle('active',b===el));
+}
+
+function getMID(){const fp=[navigator.userAgent,screen.width+'x'+screen.height,screen.colorDepth,navigator.language,navigator.hardwareConcurrency||0,new Date().getTimezoneOffset()].join('|');let h=0;for(let i=0;i<fp.length;i++){h=((h<<5)-h)+fp.charCodeAt(i);h=h&h;}return Math.abs(h).toString(36).toUpperCase().padStart(8,'0');}
+const MID=getMID();
+const TRIAL_KEY='pujayo_trial_'+MID;
+const PAID_KEY='pujayo_paid_'+MID;
+const TRIAL_DAYS=14;
+const UPI_ID='9433082017@ybl';
+function isPaid(){const raw=localStorage.getItem(PAID_KEY);if(!raw)return false;try{const d=JSON.parse(raw);if(!d.date)return true;return Date.now()<new Date(d.date).getTime()+(30*24*60*60*1000);}catch(e){return true;}}
+function getDaysLeft(){const raw=localStorage.getItem(PAID_KEY);if(!raw)return 0;try{const d=JSON.parse(raw);if(!d.date)return 30;return Math.max(0,Math.ceil((new Date(d.date).getTime()+(30*24*60*60*1000)-Date.now())/86400000));}catch(e){return 0;}}
+function getTrialData(){
+  let start=Date.now();
+  try{
+    const saved=JSON.parse(localStorage.getItem(TRIAL_KEY)||'null');
+    if(saved&&Number.isFinite(Number(saved.start))&&Number(saved.start)<=Date.now())start=Number(saved.start);
+    else localStorage.setItem(TRIAL_KEY,JSON.stringify({start,mid:MID}));
+  }catch(e){localStorage.setItem(TRIAL_KEY,JSON.stringify({start,mid:MID}));}
+  const used=Math.max(0,Math.floor((Date.now()-start)/86400000));
+  return{used,left:Math.max(0,TRIAL_DAYS-used),expired:used>=TRIAL_DAYS};
+}
+
+function checkRenewal(){
+  const rb=document.getElementById('renewalBanner'),mb=document.getElementById('multiDevBtn');
+  if(!rb)return;
+  if(!isPaid()){rb.classList.remove('show');if(mb)mb.style.display='none';return;}
+  if(mb)mb.style.display='block';
+  const days=getDaysLeft();
+  if(days<=5){rb.classList.add('show');document.getElementById('renewalMsg').textContent=(window.lang==='en'?`⚠️ Subscription expires in ${days} day(s)`:window.lang==='hi'?`⚠️ सदस्यता ${days} दिन में समाप्त`:` ⚠️ সদস্যতা ${days} দিনে মেয়াদ শেষ`);}
+  else rb.classList.remove('show');
+}
+function checkAccess(){
+  const bar=document.getElementById('trialBar');if(!bar)return true;
+  if(isPaid()){bar.className='trial-bar paid';document.getElementById('trialMsg').textContent=t('trial_paid');const d=getDaysLeft();document.getElementById('trialDays').textContent=d>0?d+' '+(window.lang==='en'?'days left':window.lang==='hi'?'दिन शेष':'দিন বাকি'):'';checkRenewal();return true;}
+  const td=getTrialData();
+  if(td.expired){bar.className='trial-bar expired';document.getElementById('trialMsg').textContent=t('pw_title');document.getElementById('trialDays').textContent='';showPayWall();return false;}
+  bar.className='trial-bar active';document.getElementById('trialMsg').textContent=t('trial_active');document.getElementById('trialDays').textContent=td.left+' '+(window.lang==='en'?'days left':window.lang==='hi'?'दिन शेष':'দিন বাকি');return true;
+}
+function showPayWall(){
+  document.getElementById('pw_upi_btn').href=`upi://pay?pa=9433082017@ybl&pn=Pujayo&am=199&cu=INR&tn=Pujayo+Subscription`;
+  document.getElementById('pw_mid').textContent='Machine ID: '+MID;
+  document.getElementById('payWall').classList.add('show');
+}
+function activateFromWall(){
+  const txn=document.getElementById('pw_txn').value.trim();
+  const msg=document.getElementById('pw_msg');
+  if(!txn){msg.style.color='#f44336';msg.textContent='Transaction ID লিখুন।';return;}
+  localStorage.setItem(PAID_KEY,JSON.stringify({txn,date:new Date().toISOString(),mid:MID}));
+  msg.style.color='#4caf50';msg.textContent='✅ সফলভাবে অ্যাক্টিভ!';
+  setTimeout(()=>{document.getElementById('payWall').classList.remove('show');checkAccess();},1500);
+}
+function showContact(){
+  const raw=localStorage.getItem(PAID_KEY);
+  if(raw){try{const d=JSON.parse(raw);document.getElementById('cf_txn_c').value=d.txn||'';}catch(e){}}
+  document.getElementById('contactModal').classList.add('show');
+}
+function closeContact(){document.getElementById('contactModal').classList.remove('show');}
+function submitContact(){
+  const name=document.getElementById('cf_name').value.trim();
+  const email=document.getElementById('cf_email').value.trim();
+  const txn=document.getElementById('cf_txn_c').value.trim();
+  const devices=document.getElementById('cf_devices').value.trim();
+  const phone=document.getElementById('cf_phone').value.trim();
+  const msg=document.getElementById('cf_message').value.trim();
+  const out=document.getElementById('cf_out');
+  if(!name||!email||!txn||!devices){out.style.color='#f44336';out.textContent='সব প্রয়োজনীয় তথ্য পূরণ করুন।';return;}
+  const body=`Name: ${name}%0AEmail: ${email}%0ATransaction ID: ${txn}%0ADevices: ${devices}%0APhone: ${phone||'N/A'}%0AMachine ID: ${MID}%0A%0AMessage:%0A${msg}`;
+  window.open(`mailto:manikroy.dev@gmail.com?subject=Pujayo Multi-Device Request — ${encodeURIComponent(name)}&body=${body}`,'_blank');
+  out.style.color='#4caf50';out.textContent='✅ ই-মেইল অ্যাপ খুলেছে!';
+}
+// INIT
+document.getElementById('yr').textContent=new Date().getFullYear();
+const sT=localStorage.getItem('ph_theme');
+if(sT){document.body.setAttribute('data-theme',sT);document.querySelectorAll('.t-btn').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick').includes(`'${sT}'`)));}
+lang=localStorage.getItem('ph_lang')||'bn'; window.lang=lang;
+document.querySelectorAll('.l-btn').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick').includes(`'${lang}'`)));
+applyFont(window.lang);document.body.classList.remove('lang-bn','lang-en','lang-hi');document.body.classList.add('lang-'+(window.lang||'bn'));buildPujaSelect();applyLang();showChecklist();showSeason();renderHistory();checkAccess();
+</script>
+
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+}
+</script>
+\n</body>
+</html>
