@@ -1,2 +1,0 @@
-# Pujayo
-Purohit Fee Calculator
